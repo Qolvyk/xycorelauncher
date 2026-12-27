@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X-Core-Launcher — XycoreStudios</title>
+  <meta name="description" content="X-Core-Launcher by XycoreStudios: a landscape Android launcher for Minecraft: Java Edition built on the PojavLauncher runtime.">
+  <meta name="theme-color" content="#f3f1ea">
+  <link rel="icon" type="image/png" href="x-core-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="XycoreStudios home">
+        <span class="brand-mark" aria-hidden="true">XS</span>
+        <span class="brand-name">XycoreStudios</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#backgrounds">Backgrounds</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.0/x-core-launcher.apk">Get APK</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">XycoreStudios <span aria-hidden="true">/</span> Android project</p>
+          <h1>X-Core-<br>Launcher</h1>
+          <p class="lead">
+            A landscape launcher for <strong>Minecraft: Java Edition</strong> on Android.
+            Built on the PojavLauncher runtime and the X-CORE launch engine — version
+            management, offline accounts, a custom touch-controls editor and animated
+            home-screen scenes.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" id="downloadBtn" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.0/x-core-launcher.apk">
+              <span class="btn-label">Download APK</span>
+              <span class="btn-meta">v0.1.0 · 233.7 MB · GitHub</span>
+            </a>
+            <a class="btn btn-ghost" href="#download">How to install</a>
+          </div>
+          <p class="download-source">
+            Hosted on <a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0" target="_blank" rel="noopener">GitHub Releases · 1.0</a>
+          </p>
+          <p class="download-status" id="downloadStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="hero-aside" aria-label="Project summary">
+          <figure class="mark-tile">
+            <img src="x-core-logo.png" alt="X-CORE isometric blue mark with a grass block at the centre" width="1250" height="1254">
+          </figure>
+          <dl class="spec-list">
+            <div><dt>Release</dt><dd>0.1.0</dd></div>
+            <div><dt>Package</dt><dd><code>com.xycorestudios.xcorelauncher</code></dd></div>
+            <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
+            <div><dt>Orientation</dt><dd>Landscape</dd></div>
+            <div><dt>Runtime</dt><dd>PojavLauncher</dd></div>
+            <div><dt>APK size</dt><dd>233.7 MB</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 <span aria-hidden="true">/</span> About the launcher</p>
+          <h2>Java Edition on Android, built from the engine up.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="prose">
+            <p>
+              <strong>X-Core-Launcher</strong> is an independent Android launcher project by
+              <strong>XycoreStudios</strong>. It runs Minecraft: Java Edition on Android tablets
+              and phones in landscape, playing versions from <code>rd-132211</code> through the
+              latest release.
+            </p>
+            <p>
+              The launch engine is shared with the project's desktop CLI harness. It fetches and
+              caches Mojang version manifests, evaluates library and OS rules, downloads client
+              jars, libraries, native libraries, asset indexes and logging configuration with
+              SHA-1 verification, and builds the JVM and game arguments with the right Java
+              runtime for each version era — Java 8, 17, 21 or 25.
+            </p>
+            <p>
+              On Android, the JRE, LWJGL native libraries and graphics translation come from the
+              bundled <strong>PojavLauncher</strong> runtime. Instead of requiring a Microsoft
+              login, X-Core-Launcher ships <strong>X-CORE offline accounts</strong>: create a
+              player name, pick it, and play. Game data is stored in the app's external files
+              directory so file managers can browse installed versions, libraries, saves and logs.
+            </p>
+          </div>
+          <div class="facts">
+            <h3 class="mini-head">Stated plainly</h3>
+            <ul class="fact-list">
+              <li>Portrait UI is not used — the launcher is designed for landscape screens.</li>
+              <li>Offline accounts are local to the device. No Microsoft account is required.</li>
+              <li>Versions, assets and libraries download from Mojang's public servers.</li>
+              <li>Game files are visible to file managers under Android/data.</li>
+              <li>Mod loaders and modpacks are not part of this release.</li>
+              <li>Built on the LGPL-3.0 PojavLauncher runtime — credit to its authors.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FEATURES -->
+    <section id="features" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 <span aria-hidden="true">/</span> What is inside</p>
+          <h2>Everything the launcher does in 0.1.0.</h2>
+        </div>
+        <ol class="feature-grid">
+          <li class="feature">
+            <span class="num">01</span>
+            <h3>Version library</h3>
+            <p>Release, snapshot, old beta and old alpha lists from the Mojang manifest, with cached offline fallback and per-version details.</p>
+          </li>
+          <li class="feature">
+            <span class="num">02</span>
+            <h3>Verified installer</h3>
+            <p>Client jar, libraries, natives, assets and logging config downloaded with SHA-1 checks, retries and stage-by-stage progress.</p>
+          </li>
+          <li class="feature">
+            <span class="num">03</span>
+            <h3>X-CORE accounts</h3>
+            <p>Local offline profiles with a stable offline UUID, stored per game directory. Create, select or remove accounts without a login.</p>
+          </li>
+          <li class="feature">
+            <span class="num">04</span>
+            <h3>Pojav runtime</h3>
+            <p>Bundled Java runtimes selected per version (8 / 17 / 21 / 25), LWJGL native bundles and PojavGL, VirGL, Zink or LTW rendering.</p>
+          </li>
+          <li class="feature">
+            <span class="num">05</span>
+            <h3>Custom touch controls</h3>
+            <p>Full-screen HUD editor: drag controls, change key bindings, toggle buttons, resize and fade them, choose layout presets and save.</p>
+          </li>
+          <li class="feature">
+            <span class="num">06</span>
+            <h3>Animated backgrounds</h3>
+            <p>Five hand-drawn pixel scenes for the Home tab, rendered live: Blossom Night, Rainstorm, Sunny Meadow, Aurora and Meteor.</p>
+          </li>
+          <li class="feature">
+            <span class="num">07</span>
+            <h3>Game settings</h3>
+            <p>Memory from 1 GB to 4 GB, resolution scale, fullscreen, runtime selection, SDL event logging and storage usage at a glance.</p>
+          </li>
+          <li class="feature">
+            <span class="num">08</span>
+            <h3>File-manager friendly</h3>
+            <p>Game data lives in <code>Android/data/com.xycorestudios.xcorelauncher/files/minecraft</code> so versions, saves and logs are easy to reach.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== BACKGROUNDS -->
+    <section id="backgrounds" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 <span aria-hidden="true">/</span> Home backgrounds</p>
+          <h2>Five animated scenes. Two are paid and locked for now.</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="scene-table">
+            <thead>
+              <tr>
+                <th scope="col">Scene</th>
+                <th scope="col">Status</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="scene-name">Blossom Night</td>
+                <td><span class="tag tag-default">Default</span></td>
+                <td>Dusk village with drifting blossom petals, twinkling stars and shooting stars.</td>
+              </tr>
+              <tr>
+                <td class="scene-name">Rainstorm</td>
+                <td><span class="tag tag-free">Free</span></td>
+                <td>Storm clouds over the hills with falling rain, puddle ripples and lightning.</td>
+              </tr>
+              <tr>
+                <td class="scene-name">Sunny Meadow</td>
+                <td><span class="tag tag-free">Free</span></td>
+                <td>Bright morning with a glowing pixel sun, drifting clouds, birds and a windmill.</td>
+              </tr>
+              <tr>
+                <td class="scene-name">Aurora</td>
+                <td><span class="tag tag-paid">Paid · Locked</span></td>
+                <td>Northern lights over snowy peaks and a frozen lake.</td>
+              </tr>
+              <tr>
+                <td class="scene-name">Meteor</td>
+                <td><span class="tag tag-paid">Paid · Locked</span></td>
+                <td>Meteor shower over desert cliffs and a campfire.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Paid scenes render live in their preview cards but cannot be applied yet — there is no purchase flow in 0.1.0.</p>
+      </div>
+    </section>
+
+    <!-- ============================== DOWNLOAD -->
+    <section id="download" class="section section-download">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 <span aria-hidden="true">/</span> Download</p>
+          <h2>Get X-Core-Launcher 0.1.0</h2>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <div class="file-row">
+              <div>
+                <p class="file-name">x-core-launcher.apk</p>
+                <p class="file-meta">Android package · 233.7 MB · served from GitHub Releases</p>
+              </div>
+              <span class="tag tag-default">v0.1.0</span>
+            </div>
+            <a class="btn btn-primary btn-block" id="downloadBtnLarge" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.0/x-core-launcher.apk">
+              <span class="btn-label">Download APK</span>
+              <span class="btn-meta">From GitHub Releases · saves to Downloads</span>
+            </a>
+            <p class="download-status" id="downloadStatusLarge" role="status" aria-live="polite"></p>
+            <dl class="file-specs">
+              <div><dt>Package</dt><dd><code>com.xycorestudios.xcorelauncher</code></dd></div>
+              <div><dt>Version name</dt><dd>0.1.0 (version code 1)</dd></div>
+              <div><dt>Min Android</dt><dd>8.0 (API 26)</dd></div>
+              <div><dt>Release</dt><dd><a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0" target="_blank" rel="noopener">GitHub Releases · tag 1.0</a></dd></div>
+              <div><dt>SHA-256</dt><dd class="hash">c5723fcfde679aec8431b233737c1a8423635e1854c6ebc55f28d4ee8772f99e</dd></div>
+            </dl>
+          </div>
+
+          <div class="install-steps">
+            <h3 class="mini-head">Install on Android</h3>
+            <ol class="steps">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <h4>Tap “Download APK”</h4>
+                  <p>The file comes from GitHub Releases and <code>x-core-launcher.apk</code> is saved straight to your Downloads folder.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <h4>Open the downloaded file</h4>
+                  <p>Use the browser download notification or your file manager, and tap the APK.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <h4>Allow installs from this source</h4>
+                  <p>If Android asks, switch on “Install unknown apps” for your browser or file manager, then go back.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">4</span>
+                <div>
+                  <h4>Install and open</h4>
+                  <p>Tap Install, wait for the launcher to finish, then open <strong>x-core-launcher</strong> from your app drawer.</p>
+                </div>
+              </li>
+            </ol>
+            <p class="install-note">
+              Android does not allow a website to install an APK silently. The button downloads
+              the file immediately; Android asks for the final Install confirmation for security.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>XycoreStudios</strong> — X-Core-Launcher</p>
+      <p class="footer-meta">com.xycorestudios.xcorelauncher · v0.1.0 · <a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0" target="_blank" rel="noopener">GitHub Releases</a></p>
+      <p class="footer-legal">
+        Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.
+        PojavLauncher runtime is LGPL-3.0.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
