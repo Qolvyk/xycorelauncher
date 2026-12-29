@@ -574,6 +574,12 @@ h1 {
   color: var(--paper-on-dark);
 }
 
+.tag-new {
+  border-color: #8fb0ef;
+  background: #e3ebfb;
+  color: #17408f;
+}
+
 .table-note {
   margin: 16px 0 0;
   font-size: 14px;
