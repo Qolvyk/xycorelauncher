@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>X-Core-Launcher — XycoreStudios</title>
-  <meta name="description" content="X-Core-Launcher by XycoreStudios: a landscape Android launcher for Minecraft: Java Edition built on the PojavLauncher runtime.">
+  <meta name="description" content="X-Core-Launcher by XycoreStudios: a landscape Android launcher for Minecraft: Java Edition built on the PojavLauncher runtime, with Fabric/Quilt mods, Microsoft and offline accounts, a 3D character studio with skins, capes and animated cosmetics.">
   <meta name="theme-color" content="#f3f1ea">
   <link rel="icon" type="image/png" href="x-core-logo.png">
   <link rel="stylesheet" href="styles.css">
@@ -19,10 +19,11 @@
       <nav class="nav" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#features">Features</a>
+        <a href="#character">Character</a>
         <a href="#backgrounds">Backgrounds</a>
         <a href="#download">Download</a>
       </nav>
-      <a class="nav-cta" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.0/x-core-launcher.apk">Get APK</a>
+      <a class="nav-cta" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.3/x-core-launcher.apk">Get APK</a>
     </div>
   </header>
 
@@ -36,18 +37,19 @@
           <p class="lead">
             A landscape launcher for <strong>Minecraft: Java Edition</strong> on Android.
             Built on the PojavLauncher runtime and the X-CORE launch engine — version
-            management, offline accounts, a custom touch-controls editor and animated
-            home-screen scenes.
+            management, offline and Microsoft accounts, Fabric and Quilt mods from Modrinth,
+            a custom touch-controls editor, animated home scenes and a 3D Character studio
+            with skins, capes and animated cosmetics.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" id="downloadBtn" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.0/x-core-launcher.apk">
+            <a class="btn btn-primary" id="downloadBtn" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.3/x-core-launcher.apk">
               <span class="btn-label">Download APK</span>
-              <span class="btn-meta">v0.1.0 · 233.7 MB · GitHub</span>
+              <span class="btn-meta">v1.3 · 233.7 MB · GitHub</span>
             </a>
             <a class="btn btn-ghost" href="#download">How to install</a>
           </div>
           <p class="download-source">
-            Hosted on <a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0" target="_blank" rel="noopener">GitHub Releases · 1.0</a>
+            Hosted on <a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.3" target="_blank" rel="noopener">GitHub Releases · 1.3</a>
           </p>
           <p class="download-status" id="downloadStatus" role="status" aria-live="polite"></p>
         </div>
@@ -57,7 +59,7 @@
             <img src="x-core-logo.png" alt="X-CORE isometric blue mark with a grass block at the centre" width="1250" height="1254">
           </figure>
           <dl class="spec-list">
-            <div><dt>Release</dt><dd>0.1.0</dd></div>
+            <div><dt>Release</dt><dd>1.3</dd></div>
             <div><dt>Package</dt><dd><code>com.xycorestudios.xcorelauncher</code></dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
             <div><dt>Orientation</dt><dd>Landscape</dd></div>
@@ -92,20 +94,24 @@
             </p>
             <p>
               On Android, the JRE, LWJGL native libraries and graphics translation come from the
-              bundled <strong>PojavLauncher</strong> runtime. Instead of requiring a Microsoft
-              login, X-Core-Launcher ships <strong>X-CORE offline accounts</strong>: create a
-              player name, pick it, and play. Game data is stored in the app's external files
-              directory so file managers can browse installed versions, libraries, saves and logs.
+              bundled <strong>PojavLauncher</strong> runtime. Sign in with a Microsoft account
+              or create an <strong>X-CORE offline profile</strong> — both live side by side.
+              Install <strong>Fabric</strong> or <strong>Quilt</strong> and add mods straight from
+              Modrinth, then open the <strong>Character</strong> tab to preview skins, capes and
+              animated wings and head cosmetics on a live 3D player and apply them in-game when
+              you press Play. Game data is stored in the app's external files directory so file
+              managers can browse installed versions, libraries, saves and logs.
             </p>
           </div>
           <div class="facts">
             <h3 class="mini-head">Stated plainly</h3>
             <ul class="fact-list">
-              <li>Portrait UI is not used — the launcher is designed for landscape screens.</li>
-              <li>Offline accounts are local to the device. No Microsoft account is required.</li>
+              <li>Landscape-first UI designed for phones and tablets.</li>
+              <li>X-CORE offline accounts plus Microsoft sign-in with token refresh.</li>
+              <li>Fabric and Quilt loader install with a built-in Modrinth browser.</li>
+              <li>Character studio: skins, capes, animated wings and head cosmetics, applied in-game.</li>
               <li>Versions, assets and libraries download from Mojang's public servers.</li>
               <li>Game files are visible to file managers under Android/data.</li>
-              <li>Mod loaders and modpacks are not part of this release.</li>
               <li>Built on the LGPL-3.0 PojavLauncher runtime — credit to its authors.</li>
             </ul>
           </div>
@@ -118,7 +124,7 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">02 <span aria-hidden="true">/</span> What is inside</p>
-          <h2>Everything the launcher does in 0.1.0.</h2>
+          <h2>Everything the launcher does in 1.3.</h2>
         </div>
         <ol class="feature-grid">
           <li class="feature">
@@ -133,43 +139,114 @@
           </li>
           <li class="feature">
             <span class="num">03</span>
-            <h3>X-CORE accounts</h3>
-            <p>Local offline profiles with a stable offline UUID, stored per game directory. Create, select or remove accounts without a login.</p>
+            <h3>Offline + Microsoft accounts</h3>
+            <p>Local X-CORE profiles with stable offline UUIDs, or sign in with Microsoft using the device-code flow with automatic token refresh.</p>
           </li>
           <li class="feature">
             <span class="num">04</span>
+            <h3>Mods &amp; Modrinth</h3>
+            <p>Install Fabric or Quilt for a chosen game version, browse Modrinth, and add or remove mods in the launcher's shared mods folder.</p>
+          </li>
+          <li class="feature">
+            <span class="num">05</span>
+            <h3>Character studio</h3>
+            <p>Pick from 9 skins and 5 capes or import your own PNG/JPG, switch Classic or Slim, and rotate a live 3D player preview with Idle, Walk, Fly and Wave poses.</p>
+          </li>
+          <li class="feature">
+            <span class="num">06</span>
+            <h3>Animated cosmetics</h3>
+            <p>Angel, Dragon, Fairy and Cyber wings, plus caps, Crown, Halo, Horns and Wizard Hat — animated in the preview and in-game on Minecraft 26.4.1 with Fabric.</p>
+          </li>
+          <li class="feature">
+            <span class="num">07</span>
             <h3>Pojav runtime</h3>
             <p>Bundled Java runtimes selected per version (8 / 17 / 21 / 25), LWJGL native bundles and PojavGL, VirGL, Zink or LTW rendering.</p>
           </li>
           <li class="feature">
-            <span class="num">05</span>
+            <span class="num">08</span>
             <h3>Custom touch controls</h3>
             <p>Full-screen HUD editor: drag controls, change key bindings, toggle buttons, resize and fade them, choose layout presets and save.</p>
           </li>
           <li class="feature">
-            <span class="num">06</span>
+            <span class="num">09</span>
             <h3>Animated backgrounds</h3>
             <p>Five hand-drawn pixel scenes for the Home tab, rendered live: Blossom Night, Rainstorm, Sunny Meadow, Aurora and Meteor.</p>
           </li>
           <li class="feature">
-            <span class="num">07</span>
-            <h3>Game settings</h3>
-            <p>Memory from 1 GB to 4 GB, resolution scale, fullscreen, runtime selection, SDL event logging and storage usage at a glance.</p>
+            <span class="num">10</span>
+            <h3>Game settings &amp; Quick Setup</h3>
+            <p>Memory up to 4 GB, resolution scale, fullscreen, runtime selection, SDL event logging, storage usage, and one-tap Quick Setup.</p>
           </li>
           <li class="feature">
-            <span class="num">08</span>
-            <h3>File-manager friendly</h3>
-            <p>Game data lives in <code>Android/data/com.xycorestudios.xcorelauncher/files/minecraft</code> so versions, saves and logs are easy to reach.</p>
+            <span class="num">11</span>
+            <h3>Installed versions manager</h3>
+            <p>See every installed version and mod loader with its disk usage, jump straight into Play, or delete a build without digging through files.</p>
+          </li>
+          <li class="feature">
+            <span class="num">12</span>
+            <h3>Updates &amp; diagnostics</h3>
+            <p>In-app update check against GitHub Releases, plus latest game log, crash report and diagnostic log sharing straight from Settings.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ============================== BACKGROUNDS -->
-    <section id="backgrounds" class="section">
+    <!-- ============================== CHARACTER -->
+    <section id="character" class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">03 <span aria-hidden="true">/</span> Home backgrounds</p>
+          <p class="eyebrow">03 <span aria-hidden="true">/</span> Character studio</p>
+          <h2>A 3D player with skins, capes and animated cosmetics.</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="scene-table">
+            <thead>
+              <tr>
+                <th scope="col">Cosmetic</th>
+                <th scope="col">Options</th>
+                <th scope="col">In-game</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="scene-name">Skins</td>
+                <td>9 presets — Steve, Alex, Ari, Efe, Kai, Makena, Noor, Sunny and Zuri — Classic or Slim model, plus custom PNG/JPG import (converted to 64×64).</td>
+                <td><span class="tag tag-new">CustomSkinLoader</span> on Fabric / Quilt; skin-only resource pack fallback on vanilla or other versions.</td>
+              </tr>
+              <tr>
+                <td class="scene-name">Capes</td>
+                <td>X-Core, Crimson, Emerald, Galaxy and Sunset presets, plus custom cape import from any image.</td>
+                <td><span class="tag tag-new">CustomSkinLoader</span> on Fabric / Quilt.</td>
+              </tr>
+              <tr>
+                <td class="scene-name">Wings</td>
+                <td>Angel, Dragon, Fairy and Cyber wings, fully animated with flapping, bending and particles in the 3D preview.</td>
+                <td><span class="tag tag-paid">26.4.1 + Fabric</span> animated in-game with the bundled X-CORE Cosmetics mod.</td>
+              </tr>
+              <tr>
+                <td class="scene-name">Head cosmetics</td>
+                <td>Blue Cap, Red Cap, Crown, Halo, Horns and Wizard Hat, animated with sparkles and orbiting particles in the preview.</td>
+                <td><span class="tag tag-paid">26.4.1 + Fabric</span> animated in-game with the bundled X-CORE Cosmetics mod.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Drag the 3D preview to rotate and try the Idle, Walk, Fly and Wave poses. Keep
+          "Apply in-game" on and press Play: the launcher provisions everything automatically.
+          Full animated cosmetics currently target Minecraft 26.4.1 with Fabric; on other
+          Fabric / Quilt versions skins and capes apply through CustomSkinLoader, and without
+          Fabric a skin-only resource pack is used. Turn "Apply in-game" off to leave Minecraft
+          untouched.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== BACKGROUNDS -->
+    <section id="backgrounds" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 <span aria-hidden="true">/</span> Home backgrounds</p>
           <h2>Five animated scenes. Two are paid and locked for now.</h2>
         </div>
         <div class="table-wrap">
@@ -210,7 +287,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note">Paid scenes render live in their preview cards but cannot be applied yet — there is no purchase flow in 0.1.0.</p>
+        <p class="table-note">Paid scenes render live in their preview cards but stay locked for now — there is no purchase flow in 1.3.</p>
       </div>
     </section>
 
@@ -218,8 +295,8 @@
     <section id="download" class="section section-download">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">04 <span aria-hidden="true">/</span> Download</p>
-          <h2>Get X-Core-Launcher 0.1.0</h2>
+          <p class="eyebrow">05 <span aria-hidden="true">/</span> Download</p>
+          <h2>Get X-Core-Launcher 1.3</h2>
         </div>
 
         <div class="download-grid">
@@ -229,19 +306,19 @@
                 <p class="file-name">x-core-launcher.apk</p>
                 <p class="file-meta">Android package · 233.7 MB · served from GitHub Releases</p>
               </div>
-              <span class="tag tag-default">v0.1.0</span>
+              <span class="tag tag-default">v1.3</span>
             </div>
-            <a class="btn btn-primary btn-block" id="downloadBtnLarge" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.0/x-core-launcher.apk">
+            <a class="btn btn-primary btn-block" id="downloadBtnLarge" href="https://github.com/Qolvyk/xycorelauncher/releases/download/1.3/x-core-launcher.apk">
               <span class="btn-label">Download APK</span>
               <span class="btn-meta">From GitHub Releases · saves to Downloads</span>
             </a>
             <p class="download-status" id="downloadStatusLarge" role="status" aria-live="polite"></p>
             <dl class="file-specs">
               <div><dt>Package</dt><dd><code>com.xycorestudios.xcorelauncher</code></dd></div>
-              <div><dt>Version name</dt><dd>0.1.0 (version code 1)</dd></div>
+              <div><dt>Version name</dt><dd>1.3 (version code 3)</dd></div>
               <div><dt>Min Android</dt><dd>8.0 (API 26)</dd></div>
-              <div><dt>Release</dt><dd><a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0" target="_blank" rel="noopener">GitHub Releases · tag 1.0</a></dd></div>
-              <div><dt>SHA-256</dt><dd class="hash">c5723fcfde679aec8431b233737c1a8423635e1854c6ebc55f28d4ee8772f99e</dd></div>
+              <div><dt>Release</dt><dd><a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.3" target="_blank" rel="noopener">GitHub Releases · tag 1.3</a></dd></div>
+              <div><dt>SHA-256</dt><dd class="hash">3f7e3af7b5b9af2ae0a76f9742589e164aeaa84480d6b35103841a2ab3eb9253</dd></div>
             </dl>
           </div>
 
@@ -278,8 +355,9 @@
               </li>
             </ol>
             <p class="install-note">
-              Android does not allow a website to install an APK silently. The button downloads
-              the file immediately; Android asks for the final Install confirmation for security.
+              Already have the launcher? Open <strong>Settings › Updates › Check</strong>. When
+              1.3 appears, tap <strong>Download APK</strong> and confirm the Android install prompt —
+              updates are served from GitHub Releases. Android never installs an APK silently.
             </p>
           </div>
         </div>
@@ -290,7 +368,7 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <p><strong>XycoreStudios</strong> — X-Core-Launcher</p>
-      <p class="footer-meta">com.xycorestudios.xcorelauncher · v0.1.0 · <a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0" target="_blank" rel="noopener">GitHub Releases</a></p>
+      <p class="footer-meta">com.xycorestudios.xcorelauncher · v1.3 · <a href="https://github.com/Qolvyk/xycorelauncher/releases/tag/1.3" target="_blank" rel="noopener">GitHub Releases</a></p>
       <p class="footer-legal">
         Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.
         PojavLauncher runtime is LGPL-3.0.
