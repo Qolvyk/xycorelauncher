@@ -1,7 +1,8 @@
 # XycoreStudios — X-Core-Launcher website
 
 Static site (plain HTML, CSS, JS — no build step, no external requests).
-These files sit at the root of `Qolvyk/xycorelauncher` and are served with GitHub Pages.
+These files sit at the root of `Qolvyk/xycorelauncher` on branch `main` and are
+deployed at https://xycorelauncher.vercel.app/ through Vercel's Git integration.
 
 ## Files
 
@@ -10,33 +11,37 @@ index.html          main page
 styles.css          flat editorial styling
 script.js           download-button behaviour
 x-core-logo.png     X-CORE mark
+_headers            response headers (repo only)
 README.md           this file
 ```
 
 ## APK hosting (GitHub Releases)
 
-The APK is **not** stored in the repository — it is 233.7 MB, above the 25 MB
+The APK is **not** stored in the repository — it is ~234 MB, above the 25 MB
 GitHub web-upload limit. It lives on GitHub Releases instead (2 GB limit per asset):
 
-- Release page: https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0
-- Direct APK: https://github.com/Qolvyk/xycorelauncher/releases/download/1.0/x-core-launcher.apk
+- Release page: https://github.com/Qolvyk/xycorelauncher/releases/tag/1.3
+- Direct APK: https://github.com/Qolvyk/xycorelauncher/releases/download/1.3/x-core-launcher.apk
 
 Every download button on the page points at the direct APK link above.
 
-When a new build is ready, attach it to a new release (or replace the asset on the
-existing release) and update the version number in the URLs inside `index.html`
-(search for `releases/download/1.0/`). Also refresh the SHA-256 line in the
-Download section:
+The in-app update checker reads the public GitHub Releases feed and picks the newest
+non-draft, non-prerelease release (`Settings > Updates > Check`). Publish each new
+version as a normal release (not a prerelease) with `x-core-launcher.apk` attached.
+
+When a new build is ready:
+
+1. Create a new release tagged with the version name (for example `1.3`), attach the
+   APK renamed to `x-core-launcher.apk`, and keep the release body as the update notes.
+2. Update the version in the URLs inside `index.html` (search for
+   `releases/download/1.3/`), the size strings, the version specs and the SHA-256 line:
 
 ```powershell
 (Get-FileHash app\build\outputs\apk\debug\app-debug.apk -Algorithm SHA256).Hash.ToLower()
 ```
 
-## Publish with GitHub Pages
-
-1. Push these files to the repo root (branch `main`).
-2. Repo → Settings → Pages → Source: **Deploy from a branch** → Branch `main`, folder `/ (root)` → Save.
-3. The site goes live at https://qolvyk.github.io/xycorelauncher/.
+3. Push the updated `index.html`, `styles.css` and `script.js` to `main`; Vercel
+   redeploys automatically.
 
 ## Run locally
 
