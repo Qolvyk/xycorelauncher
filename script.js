@@ -1,4 +1,4 @@
-// XycoreStudios — X-Core-Launcher
+// XycoreStudios - X-Core-Launcher
 // Starts the APK download from the download buttons and shows the install reminder.
 (function () {
   var APK_NAME = "x-core-launcher.apk";
@@ -20,7 +20,7 @@
       if (status) {
         status.textContent =
           "Downloading " + APK_NAME +
-          " from GitHub Releases — when it finishes, open it from Downloads and tap Install.";
+          " (v1.3) from GitHub Releases. When it finishes, open it from Downloads and tap Install.";
       }
 
       if (timer) window.clearTimeout(timer);
