@@ -20,8 +20,8 @@ README.md           this file
 The APK is **not** stored in the repository — it is ~234 MB, above the 25 MB
 GitHub web-upload limit. It lives on GitHub Releases instead (2 GB limit per asset):
 
-- Release page: https://github.com/Qolvyk/xycorelauncher/releases/tag/1.3
-- Direct APK: https://github.com/Qolvyk/xycorelauncher/releases/download/1.3/x-core-launcher.apk
+- Release page: https://github.com/Qolvyk/xycorelauncher/releases/tag/1.5
+- Direct APK: https://github.com/Qolvyk/xycorelauncher/releases/download/1.5/x-core-launcher.apk
 
 Every download button on the page points at the direct APK link above.
 
@@ -31,10 +31,10 @@ version as a normal release (not a prerelease) with `x-core-launcher.apk` attach
 
 When a new build is ready:
 
-1. Create a new release tagged with the version name (for example `1.3`), attach the
+1. Create a new release tagged with the version name (for example `1.5`), attach the
    APK renamed to `x-core-launcher.apk`, and keep the release body as the update notes.
 2. Update the version in the URLs inside `index.html` (search for
-   `releases/download/1.3/`), the size strings, the version specs and the SHA-256 line:
+   `releases/download/1.5/`), the size strings, the version specs and the SHA-256 line:
 
 ```powershell
 (Get-FileHash app\build\outputs\apk\debug\app-debug.apk -Algorithm SHA256).Hash.ToLower()
