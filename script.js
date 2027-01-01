@@ -20,7 +20,7 @@
       if (status) {
         status.textContent =
           "Downloading " + APK_NAME +
-          " (v1.3) from GitHub Releases. When it finishes, open it from Downloads and tap Install.";
+          " (v1.5) from GitHub Releases. When it finishes, open it from Downloads and tap Install.";
       }
 
       if (timer) window.clearTimeout(timer);
