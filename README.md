@@ -1,5 +1,16 @@
 # XycoreStudios — X-Core-Launcher website
 
+[![x-core-launcher downloads](https://img.shields.io/github/downloads/Qolvyk/xycorelauncher/total?label=x-core-launcher%20downloads&color=2ea44f&logo=github)](https://github.com/Qolvyk/xycorelauncher/releases)
+
+**Total X-Core-Launcher downloads: 90** across all GitHub releases (live count in the badge above; snapshot 1 Jan 2027).
+
+| Release | APK downloads |
+| --- | ---: |
+| [1.5](https://github.com/Qolvyk/xycorelauncher/releases/tag/1.5) | 2 |
+| [1.3](https://github.com/Qolvyk/xycorelauncher/releases/tag/1.3) | 59 |
+| [1.0](https://github.com/Qolvyk/xycorelauncher/releases/tag/1.0) | 29 |
+| **Total** | **90** |
+
 Static site (plain HTML, CSS, JS — no build step, no external requests).
 These files sit at the root of `Qolvyk/xycorelauncher` on branch `main` and are
 deployed at https://xycorelauncher.vercel.app/ through Vercel's Git integration.
